@@ -147,6 +147,155 @@
       padding: .2rem .7rem;
     }
     .empty { color: var(--muted); text-align: center; grid-column: 1 / -1; }
+
+  
+/* ========== STAR WARS PIXEL THEME ========== */
+
+:root {
+  --bg: #080b12;
+  --card: #1b2230;
+  --ink: #e0e6ed;
+  --muted: #a0abba;
+  --accent: #ffe81f;
+  --green: #46bfff;
+  --pink: #ff4545;
+  --border: #546174;
+}
+
+/* Outer space background */
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#46bfff 1px, transparent 1px),
+    radial-gradient(#ffffff80 1px, transparent 1px);
+  background-size: 83px 83px, 137px 137px, 59px 59px;
+  background-position: 0 0, 35px 45px, 15px 25px;
+  background-attachment: fixed;
+}
+
+/* Galactic header */
+
+header {
+  background: rgba(8, 11, 18, 0.85);
+  border-bottom: 4px solid #ffe81f;
+  box-shadow: 0 4px 20px #ffe81f25;
+}
+
+header h1 {
+  color: #ffe81f;
+  text-shadow: 4px 4px #776b12;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #46bfff;
+  letter-spacing: 2px;
+}
+
+/* Spaceship control panels */
+
+form, .filter-bar, .post {
+  background: var(--card);
+  border: 3px solid var(--border);
+  box-shadow: 5px 5px #000000;
+}
+
+form h2, .filter-bar label {
+  color: #46bfff;
+}
+
+label {
+  color: #ffe81f;
+}
+
+/* Input fields */
+
+input, select, textarea {
+  background: #080b12;
+  color: #e0e6ed;
+  border-color: #546174;
+  color-scheme: dark;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #46bfff;
+  box-shadow: 0 0 12px #46bfff55;
+}
+
+/* Golden arcade buttons */
+
+button {
+  background: #ffe81f;
+  color: #080b12;
+  border-color: #a69a20;
+  box-shadow: 4px 4px #000000;
+}
+
+button:hover:not(:disabled) {
+  background: #fff58a;
+  box-shadow: 0 0 16px #ffe81f66;
+}
+
+button:active:not(:disabled) {
+  box-shadow: none;
+}
+
+/* Post cards */
+
+.post:hover {
+  border-color: #46bfff;
+  box-shadow: 0 0 15px #46bfff33;
+}
+
+.post .kind {
+  background: #46bfff;
+  color: #080b12;
+  border-color: #26749e;
+  box-shadow: 3px 3px #000000;
+}
+
+.post h3 {
+  color: #ffe81f;
+}
+
+.post a {
+  color: #46bfff;
+}
+
+.post footer {
+  border-color: #546174;
+}
+
+/* Red lightsaber like buttons */
+
+.like {
+  background: #080b12;
+  color: #ff4545;
+  border-color: #ff4545;
+  box-shadow: 3px 3px #000000;
+}
+
+.like:hover:not(:disabled) {
+  background: #ff4545;
+  color: #080b12;
+  box-shadow: 0 0 15px #ff454588;
+}
+
+#status {
+  color: #46bfff;
+}
+
+#status.error {
+  color: #ff4545;
+}
+
+.empty {
+  color: #a0abba;
+  background: #080b12cc;
+  border-color: #546174;
+}
   </style>
 </head>
 <body>
