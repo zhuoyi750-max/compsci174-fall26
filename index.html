@@ -301,6 +301,37 @@ button:active:not(:disabled) {
   background: #080b12cc;
   border-color: #546174;
 }
+
+/* ========== GALACTIC SEARCH BAR ========== */
+
+#search-input {
+  width: 100%;
+  background: #080b12;
+  color: #ffe81f;
+  border: 3px solid #546174;
+  border-radius: 0;
+  padding: 12px;
+  font-family: var(--font);
+  font-size: 22px;
+  margin-bottom: 1rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#search-input::placeholder {
+  color: #a0abba;
+}
+
+#search-input:focus {
+  border-color: #46bfff;
+  box-shadow: 0 0 15px #46bfff66;
+  outline: none;
+}
+
+label[for="search-input"] {
+  color: #ffe81f;
+  margin-bottom: .75rem;
+}
+    
   </style>
 </head>
 <body>
@@ -347,6 +378,13 @@ button:active:not(:disabled) {
 
   <div>
     <div class="filter-bar">
+      <label for="search-input">Search the Galaxy</label>
+<input
+  id="search-input"
+  type="search"
+  placeholder="Search titles, creators, or descriptions..."
+  autocomplete="off"
+/>
       <label for="kind-filter">Filter posts by kind</label>
       <select id="kind-filter">
         <option value="all">All kinds</option>
@@ -466,20 +504,37 @@ button:active:not(:disabled) {
       return card;
     }
 
-    // Filter posts by kind.
+    
+// ---------- Search and filter posts ----------
+
 const kindFilter = document.getElementById("kind-filter");
+const searchInput = document.getElementById("search-input");
 
-// Redraw the wall whenever the dropdown changes.
+// Update the wall whenever a filter or search changes.
 kindFilter.addEventListener("change", drawWall);
+searchInput.addEventListener("input", drawWall);
 
-// Redraw the filtered wall, newest first.
 function drawWall() {
   const selectedKind = kindFilter.value;
+  const searchQuery = searchInput.value.trim().toLowerCase();
 
   const sorted = [...posts.values()]
-    .filter(post =>
-      selectedKind === "all" || post.kind === selectedKind
-    )
+    .filter(post => {
+      const matchesKind =
+        selectedKind === "all" ||
+        post.kind === selectedKind;
+
+      const searchableText = [
+        post.title,
+        post.author,
+        post.body
+      ].join(" ").toLowerCase();
+
+      const matchesSearch =
+        searchableText.includes(searchQuery);
+
+      return matchesKind && matchesSearch;
+    })
     .sort(
       (a, b) => new Date(b.created_at) - new Date(a.created_at)
     );
@@ -487,13 +542,17 @@ function drawWall() {
   wall.replaceChildren();
 
   if (sorted.length === 0) {
-    wall.innerHTML = selectedKind === "all"
-      ? '<p class="empty">No posts yet. Be the first!</p>'
-      : '<p class="empty">No posts match this kind.</p>';
+    wall.innerHTML =
+      searchQuery || selectedKind !== "all"
+        ? '<p class="empty">No transmissions found in this galaxy.</p>'
+        : '<p class="empty">No posts yet. Be the first!</p>';
+
     return;
   }
 
-  for (const post of sorted) wall.append(renderPost(post));
+  for (const post of sorted) {
+    wall.append(renderPost(post));
+  }
 }
 
     // ---------- Talking to the database ----------
