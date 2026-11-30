@@ -331,7 +331,98 @@ label[for="search-input"] {
   color: #ffe81f;
   margin-bottom: .75rem;
 }
+
     
+/* ========== GALACTIC LEADERBOARD ========== */
+
+#leaderboard {
+  background: #080b12;
+  border: 3px solid #ffe81f;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 20px #ffe81f22;
+}
+
+#leaderboard h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(11px, 2vw, 16px);
+  line-height: 1.8;
+  color: #ffe81f;
+  text-align: center;
+  margin: 0;
+}
+
+.leaderboard-subtitle {
+  text-align: center;
+  color: #46bfff;
+  margin: .5rem 0 1.25rem;
+  font-size: 20px;
+}
+
+#leaderboard-list {
+  display: grid;
+  gap: 12px;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #1b2230;
+  border: 2px solid var(--rank-color);
+  padding: 12px;
+  box-shadow: 4px 4px #000000;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.leaderboard-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px var(--rank-color);
+}
+
+.leaderboard-item.rank-1 {
+  --rank-color: #ffe81f;
+}
+
+.leaderboard-item.rank-2 {
+  --rank-color: #c0c0c0;
+}
+
+.leaderboard-item.rank-3 {
+  --rank-color: #cd7f32;
+}
+
+.leaderboard-rank {
+  min-width: 40px;
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--rank-color);
+}
+
+.leaderboard-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.leaderboard-title {
+  color: var(--rank-color);
+  font-size: 24px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.leaderboard-author {
+  color: #a0abba;
+  font-size: 18px;
+}
+
+.leaderboard-likes {
+  color: #ff4545;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
   </style>
 </head>
 <body>
@@ -377,6 +468,15 @@ label[for="search-input"] {
     </form>
 
   <div>
+    <section id="leaderboard">
+  <h2>★ GALACTIC HALL OF FAME ★</h2>
+  <p class="leaderboard-subtitle">
+    Top 3 creations in the galaxy
+  </p>
+  <div id="leaderboard-list">
+    <p>Loading rankings...</p>
+  </div>
+</section>
     <div class="filter-bar">
       <label for="search-input">Search the Galaxy</label>
 <input
@@ -505,6 +605,60 @@ label[for="search-input"] {
     }
 
     
+// ---------- Galactic leaderboard ----------
+
+const leaderboardList =
+  document.getElementById("leaderboard-list");
+
+function drawLeaderboard() {
+  const topPosts = [...posts.values()]
+    .sort((a, b) =>
+      (Number(b.likes) || 0) -
+      (Number(a.likes) || 0) ||
+      new Date(b.created_at) - new Date(a.created_at)
+    )
+    .slice(0, 3);
+
+  leaderboardList.replaceChildren();
+
+  if (topPosts.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No galactic champions yet!";
+    leaderboardList.append(empty);
+    return;
+  }
+
+  topPosts.forEach((post, index) => {
+    const item = document.createElement("div");
+    item.className =
+      `leaderboard-item rank-${index + 1}`;
+
+    const rank = document.createElement("div");
+    rank.className = "leaderboard-rank";
+    rank.textContent = `0${index + 1}`;
+
+    const info = document.createElement("div");
+    info.className = "leaderboard-info";
+
+    const title = document.createElement("div");
+    title.className = "leaderboard-title";
+    title.textContent = post.title;
+
+    const author = document.createElement("div");
+    author.className = "leaderboard-author";
+    author.textContent = `Created by ${post.author}`;
+
+    const likes = document.createElement("div");
+    likes.className = "leaderboard-likes";
+    likes.textContent = `♥ ${post.likes ?? 0}`;
+
+    info.append(title, author);
+    item.append(rank, info, likes);
+    leaderboardList.append(item);
+  });
+}
+
 // ---------- Search and filter posts ----------
 
 const kindFilter = document.getElementById("kind-filter");
@@ -515,6 +669,8 @@ kindFilter.addEventListener("change", drawWall);
 searchInput.addEventListener("input", drawWall);
 
 function drawWall() {
+  drawLeaderboard();
+
   const selectedKind = kindFilter.value;
   const searchQuery = searchInput.value.trim().toLowerCase();
 
