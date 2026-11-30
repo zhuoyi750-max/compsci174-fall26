@@ -87,6 +87,20 @@
     #status { font-size: .85rem; color: var(--muted); min-height: 1.2em; margin-top: .5rem; }
     #status.error { color: #b91c1c; }
 
+
+    /* ---------- Filter dropdown ---------- */
+    .filter-bar {
+     background: var(--card);
+     padding: 1rem;
+     border-radius: var(--radius);
+     margin-bottom: 1rem;
+     box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+
+    .filter-bar label {
+     margin-top: 0;
+    }
+    
     /* ---------- The wall of posts ---------- */
     #wall {
       display: grid;
@@ -177,10 +191,23 @@
       <div id="status"></div>
     </form>
 
-    <section id="wall">
-      <p class="empty">Loading…</p>
-    </section>
-  </main>
+  <div>
+    <div class="filter-bar">
+      <label for="kind-filter">Filter posts by kind</label>
+      <select id="kind-filter">
+        <option value="all">All kinds</option>
+        <option value="story">Story</option>
+        <option value="song">Song / video</option>
+        <option value="image">Image</option>
+        <option value="data">Data website</option>
+        <option value="other">Other</option>
+      </select>
+  </div>
+
+  <section id="wall">
+    <p class="empty">Loading…</p>
+  </section>
+ </div>
 
   <!-- =====================================================================
        BEHAVIOR (JavaScript) — this is what the page DOES.
@@ -285,19 +312,35 @@
       return card;
     }
 
-    // Redraw the whole wall, newest first.
-    // TRY: sort by likes instead, or filter by kind.
-    function drawWall() {
-      const sorted = [...posts.values()].sort(
-        (a, b) => new Date(b.created_at) - new Date(a.created_at)
-      );
-      wall.replaceChildren();
-      if (sorted.length === 0) {
-        wall.innerHTML = '<p class="empty">No posts yet. Be the first!</p>';
-        return;
-      }
-      for (const post of sorted) wall.append(renderPost(post));
-    }
+    // Filter posts by kind.
+const kindFilter = document.getElementById("kind-filter");
+
+// Redraw the wall whenever the dropdown changes.
+kindFilter.addEventListener("change", drawWall);
+
+// Redraw the filtered wall, newest first.
+function drawWall() {
+  const selectedKind = kindFilter.value;
+
+  const sorted = [...posts.values()]
+    .filter(post =>
+      selectedKind === "all" || post.kind === selectedKind
+    )
+    .sort(
+      (a, b) => new Date(b.created_at) - new Date(a.created_at)
+    );
+
+  wall.replaceChildren();
+
+  if (sorted.length === 0) {
+    wall.innerHTML = selectedKind === "all"
+      ? '<p class="empty">No posts yet. Be the first!</p>'
+      : '<p class="empty">No posts match this kind.</p>';
+    return;
+  }
+
+  for (const post of sorted) wall.append(renderPost(post));
+}
 
     // ---------- Talking to the database ----------
 
