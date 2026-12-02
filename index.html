@@ -470,6 +470,29 @@ label[for="search-input"] {
 .leaderboard-likes {
   font-size: 18px;
 }
+  /* ---------- Course acknowledgment ---------- */
+
+header .course-credit {
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  color: #a0abba;
+  letter-spacing: 0;
+  line-height: 1.5;
+  margin: 1.25rem auto 0;
+  max-width: 850px;
+  overflow-wrap: anywhere;
+}
+
+.course-credit a {
+  color: #a0abba;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.course-credit a:hover {
+  color: #ffe81f;
+}
 
   </style>
 </head>
@@ -482,6 +505,14 @@ label[for="search-input"] {
     <!-- TRY: make this your own title -->
     <h1>JOY's Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
+    <p class="course-credit">
+  This web page created in partial fulfillment of the
+  Constellation course Compsci 174CN:
+  <a href="https://courses.cs.duke.edu/current/compsci174cn/"
+     target="_blank" rel="noopener noreferrer">
+    https://courses.cs.duke.edu/current/compsci174cn/
+  </a>
+</p>
   </header>
 
   <main>
